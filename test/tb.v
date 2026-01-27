@@ -5,7 +5,7 @@ module tb;
 
   reg clk = 0;
   reg rst_n = 0;
-  reg ena = 1;
+  reg ena = 0;
 
   reg  [7:0] ui_in  = 8'h00;
   wire [7:0] uo_out;
@@ -29,23 +29,23 @@ module tb;
   // 100MHz-ish for sim convenience
   always #5 clk = ~clk;
 
-  initial begin
-    // reset
-    #20;
-    rst_n = 1;
+  // initial begin
+  //   // reset
+  //   #20;
+  //   rst_n = 1;
 
-    // enable counting
-    ui_in[0] = 1'b1;
+  //   // enable counting
+  //   ui_in[0] = 1'b1;
 
-    // run a bit
-    #200;
+  //   // run a bit
+  //   #200;
 
-    // stop
-    ui_in[0] = 1'b0;
-    #50;
+  //   // stop
+  //   ui_in[0] = 1'b0;
+  //   #50;
 
-    $finish;
-  end
+  //   $finish;
+  // end
 
 endmodule
 
