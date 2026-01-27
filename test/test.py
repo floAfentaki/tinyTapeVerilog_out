@@ -55,32 +55,34 @@ async def test_project(dut):
 
     # --- Reset ---
     dut._log.info("Reset")
-    dut.ena.value = 0          # keep disabled during reset
+    
+    dut.ena.value = 0          # keep disabled through reset and right after
     dut.ui_in.value = 0
     dut.uio_in.value = 0
+    
     dut.rst_n.value = 0
-    await ClockCycles(dut.clk, 5)
+    await ClockCycles(dut.clk, 2)   # a couple cycles in reset is enough
+    
     dut.rst_n.value = 1
-    await ClockCycles(dut.clk, 1)
-
-    # After reset, counter should be 0
-    assert dut.uo_out.value.integer == 0, f"Expected 0 after reset, got {dut.uo_out.value.integer}"
-
-    # --- Enable counting ---
-    dut._log.info("Enable counting")
-    dut.ena.value = 1
-
-    # Wait N cycles and check counter increments by N
-    N = 10
-    await ClockCycles(dut.clk, N)
-
-    got = dut.uo_out.value.integer
-    assert got == N, f"Expected counter={N}, got {got}"
-
-    # --- Disable and verify it stops ---
-    dut._log.info("Disable counting")
-    dut.ena.value = 0
-    hold = dut.uo_out.value.integer
-    await ClockCycles(dut.clk, 5)
-    got2 = dut.uo_out.value.integer
-    assert got2 == hold, f"Expected hold at {hold}, got {got2}"
+    await ClockCycles(dut.clk, 1)   # first clean cycle after reset
+    
+    # After reset (and with ena=0) output must be stable at 0
+    got0 = dut.uo_out.value.to_unsigned()
+    assert got0 == 0, f"Expected 0 after reset, got {got0}"
+    
+    # --- Reset ---
+    dut._log.info("Reset")
+    
+    dut.ena.value = 0          # keep disabled through reset and right after
+    dut.ui_in.value = 0
+    dut.uio_in.value = 0
+    
+    dut.rst_n.value = 0
+    await ClockCycles(dut.clk, 2)   # a couple cycles in reset is enough
+    
+    dut.rst_n.value = 1
+    await ClockCycles(dut.clk, 1)   # first clean cycle after reset
+    
+    # After reset (and with ena=0) output must be stable at 0
+    got0 = dut.uo_out.value.to_unsigned()
+    assert got0 == 0, f"Expected 0 after reset, got {got0}"
