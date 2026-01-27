@@ -1,33 +1,28 @@
 module tt_um_floAfentaki_top (
-    input  wire        clk,       // clock
-    input  wire        rst_n,     // reset_n - low to reset
-    input  wire        ena,       // will go high when the design is enabled
+    input  wire        clk,
+    input  wire        rst_n,
+    input  wire        ena,     // <-- add this
 
+    input  wire [7:0]  ui_in,
+    output wire [7:0]  uo_out,
 
-    input  wire [7:0]  ui_in,     // Dedicated inputs
-    output wire [7:0]  uo_out,    // Dedicated outputs
-
-    input  wire [7:0]  uio_in,     // IOs: Input path
-    output wire [7:0]  uio_out,    // IOs: Output path
-    output wire [7:0]  uio_oe      // IOs: Enable path (active high: 0=input, 1=output)  
+    input  wire [7:0]  uio_in,
+    output wire [7:0]  uio_out,
+    output wire [7:0]  uio_oe
 );
-
-    wire en;
-    assign en = ui_in[0];
 
     reg [7:0] cnt;
 
     always @(posedge clk) begin
-        if (!rst_n) begin
+        if (!rst_n)
             cnt <= 8'd0;
-        end else if (en) begin
+        else if (ena)
             cnt <= cnt + 8'd1;
-        end
     end
 
     assign uo_out  = cnt;
-    assign uio_out = 8'h00;   // not used
-    assign uio_oe  = 8'h00;   // keep uio as inputs
+    assign uio_out = 8'h00;
+    assign uio_oe  = 8'h00;
     wire _unused = ^uio_in;
 
 endmodule
