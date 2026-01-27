@@ -10,7 +10,8 @@ module tt_um_floAfentaki_top (
     output wire [7:0]  uio_oe
 );
 
-    wire en = ui_in[0];
+    wire en;
+    assign en = ui_in[0];
 
     reg [7:0] cnt;
 
