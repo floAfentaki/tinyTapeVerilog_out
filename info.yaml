@@ -27,9 +27,9 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
+  ui[0]: "clock"
+  ui[1]: "negative logic reset"
+  ui[2]: "enable"
   ui[3]: ""
   ui[4]: ""
   ui[5]: ""
@@ -37,7 +37,7 @@ pinout:
   ui[7]: ""
 
   # Outputs
-  uo[0]: ""
+  uo[0]: "8-bit counter"
   uo[1]: ""
   uo[2]: ""
   uo[3]: ""
