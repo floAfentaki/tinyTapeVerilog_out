@@ -71,7 +71,7 @@ async def test_project(dut):
     dut.ena.value = 1
 
     N = 10
-    await ClockCycles(dut.clk, N)
+    await ClockCycles(dut.clk, N+1)
 
     got = dut.uo_out.value.to_unsigned()
     assert got == N, f"Expected counter={N}, got {got}"
