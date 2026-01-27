@@ -40,7 +40,6 @@
 #     # one or more clock cycles, and asserting the expected output values.
 
 
-
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles
@@ -49,40 +48,38 @@ from cocotb.triggers import ClockCycles
 async def test_project(dut):
     dut._log.info("Start")
 
-    # Clock: 10 us period (100 kHz) - OK
     clock = Clock(dut.clk, 10, unit="us")
     cocotb.start_soon(clock.start())
 
-    # --- Reset ---
+    # Reset safely
     dut._log.info("Reset")
-    
-    dut.ena.value = 0          # keep disabled through reset and right after
+    dut.ena.value = 0
     dut.ui_in.value = 0
     dut.uio_in.value = 0
-    
+
     dut.rst_n.value = 0
-    await ClockCycles(dut.clk, 2)   # a couple cycles in reset is enough
-    
+    await ClockCycles(dut.clk, 2)
+
     dut.rst_n.value = 1
-    await ClockCycles(dut.clk, 1)   # first clean cycle after reset
-    
-    # After reset (and with ena=0) output must be stable at 0
+    await ClockCycles(dut.clk, 1)
+
     got0 = dut.uo_out.value.to_unsigned()
     assert got0 == 0, f"Expected 0 after reset, got {got0}"
-    
-    # --- Reset ---
-    dut._log.info("Reset")
-    
-    dut.ena.value = 0          # keep disabled through reset and right after
-    dut.ui_in.value = 0
-    dut.uio_in.value = 0
-    
-    dut.rst_n.value = 0
-    await ClockCycles(dut.clk, 2)   # a couple cycles in reset is enough
-    
-    dut.rst_n.value = 1
-    await ClockCycles(dut.clk, 1)   # first clean cycle after reset
-    
-    # After reset (and with ena=0) output must be stable at 0
-    got0 = dut.uo_out.value.to_unsigned()
-    assert got0 == 0, f"Expected 0 after reset, got {got0}"
+
+    # Enable counting
+    dut._log.info("Enable counting")
+    dut.ena.value = 1
+
+    N = 10
+    await ClockCycles(dut.clk, N)
+
+    got = dut.uo_out.value.to_unsigned()
+    assert got == N, f"Expected counter={N}, got {got}"
+
+    # Disable and check hold
+    dut._log.info("Disable counting")
+    dut.ena.value = 0
+    hold = dut.uo_out.value.to_unsigned()
+    await ClockCycles(dut.clk, 5)
+    got2 = dut.uo_out.value.to_unsigned()
+    assert got2 == hold, f"Expected hold at {hold}, got {got2}"
