@@ -5,6 +5,7 @@ module tb;
 
   reg clk = 0;
   reg rst_n = 0;
+  reg ena = 1;
 
   reg  [7:0] ui_in  = 8'h00;
   wire [7:0] uo_out;
@@ -17,6 +18,7 @@ module tb;
   tt_um_floAfentaki_top DUT (
     .clk(clk),
     .rst_n(rst_n),
+    .ena(ena),
     .ui_in(ui_in),
     .uo_out(uo_out),
     .uio_in(uio_in),
