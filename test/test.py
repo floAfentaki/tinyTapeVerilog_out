@@ -69,9 +69,11 @@ async def test_project(dut):
     # Enable counting
     dut._log.info("Enable counting")
     dut.ena.value = 1
+    await ClockCycles(dut.clk, 1)
+
 
     N = 10
-    await ClockCycles(dut.clk, N+1)
+    await ClockCycles(dut.clk, N)
 
     got = dut.uo_out.value.to_unsigned()
     assert got == N, f"Expected counter={N}, got {got}"
