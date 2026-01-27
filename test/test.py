@@ -81,6 +81,7 @@ async def test_project(dut):
     # Disable and check hold
     dut._log.info("Disable counting")
     dut.ena.value = 0
+    await ClockCycles(dut.clk, N)
     hold = dut.uo_out.value.to_unsigned()
     await ClockCycles(dut.clk, 5)
     got2 = dut.uo_out.value.to_unsigned()
